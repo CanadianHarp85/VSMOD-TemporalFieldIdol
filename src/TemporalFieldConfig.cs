@@ -27,8 +27,8 @@ namespace TemporalField
         public double MaxPush = 0.12;
 
         // ---------- Metal Block ----------
-        /// <summary>Barrier radius in blocks. Creatures outside cannot cross in (no push).</summary>
-        public double BlockBarrierRadius = 30;
+        /// <summary>Barrier radius in blocks (15 = 30 across). Creatures outside cannot cross in (no push).</summary>
+        public double BlockBarrierRadius = 15;
         public double BlockBarrierVerticalRadius = 16;
         /// <summary>Temporal gears per stage. Stage 1 activates, 2 and 3 widen spawn blocking, 4 lights it.</summary>
         public int GearsPerStage = 12;

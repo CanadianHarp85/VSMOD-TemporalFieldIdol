@@ -14,11 +14,14 @@
     ]
   },
   "shape": {
-    "base": "temporalfield:block/idol"
+    "base": "temporalfield:block/metalidol"
   },
   "textures": {
-    "handle": {
+    "metal": {
       "base": "temporalfield:block/metal"
+    },
+    "gear": {
+      "base": "temporalfield:block/gear"
     },
     "crystal": {
       "base": "temporalfield:block/crystal"
@@ -47,20 +50,20 @@
   "replaceable": 90,
   "maxStackSize": 16,
   "collisionbox": {
-    "x1": 0.375,
+    "x1": 0.3125,
     "y1": 0,
-    "z1": 0.375,
-    "x2": 0.625,
-    "y2": 0.875,
-    "z2": 0.625
+    "z1": 0.35,
+    "x2": 0.6875,
+    "y2": 1,
+    "z2": 0.65
   },
   "selectionbox": {
-    "x1": 0.375,
+    "x1": 0.3125,
     "y1": 0,
-    "z1": 0.375,
-    "x2": 0.625,
-    "y2": 0.875,
-    "z2": 0.625
+    "z1": 0.35,
+    "x2": 0.6875,
+    "y2": 1,
+    "z2": 0.65
   },
   "guiTransform": {
     "rotation": {
@@ -70,10 +73,10 @@
     },
     "origin": {
       "x": 0.5,
-      "y": 0.45,
+      "y": 0.5,
       "z": 0.5
     },
-    "scale": 1.6
+    "scale": 1.1
   },
   "fpHandTransform": {
     "translation": {
@@ -98,5 +101,10 @@
       "z": 0.5
     },
     "scale": 2.5
-  }
+  },
+  "entityBehaviors": [
+    {
+      "name": "Animatable"
+    }
+  ]
 }

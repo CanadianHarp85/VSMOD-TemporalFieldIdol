@@ -5,7 +5,7 @@
   "blockdesc-metalidol": "A meteoric iron idol. Pushes creatures and projectiles away within 11 blocks and keeps rift creatures from spawning nearby.",
   "block-metalblock-dormant": "Temporal Field Block (dormant)",
   "block-metalblock-lit": "Temporal Field Block",
-  "blockdesc-metalblock-*": "Feed it temporal gears with an iron or better hammer in your other hand. 12 gears raise a 30-block barrier creatures cannot cross and stop rift spawns in a 3x3 chunk area. 24 widens that to 5x5 chunks, 36 to 7x7, and 48 makes it shine.",
+  "blockdesc-metalblock-*": "Feed it temporal gears with an iron or better hammer in your other hand. 12 gears raise a barrier 30 blocks across creatures cannot cross and stop rift spawns in a 3x3 chunk area. 24 widens that to 5x5 chunks, 36 to 7x7, and 48 makes it shine.",
   "item-idolhead": "Idol Head",
   "itemdesc-idolhead": "Smithed meteoric iron. Crowns a Wood Idol to make a Metal Idol.",
   "blockhelp-addgear": "Add temporal gear (hammer in other hand)",

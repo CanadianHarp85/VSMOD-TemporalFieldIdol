@@ -2,6 +2,7 @@ using System;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
+using Vintagestory.GameContent;
 
 namespace TemporalField
 {
@@ -19,7 +20,11 @@ namespace TemporalField
         public override void Initialize(ICoreAPI api)
         {
             base.Initialize(api);
-            if (api.Side != EnumAppSide.Server) return;
+            if (api.Side == EnumAppSide.Client)
+            {
+                StartGearAnimation();
+                return;
+            }
 
             var cfg = TemporalFieldModSystem.Config;
             string tier = Block?.Attributes?["fieldTier"].AsString("wood") ?? "wood";
@@ -28,6 +33,26 @@ namespace TemporalField
             center = new Vec3d(Pos.X + 0.5, Pos.Y + 0.5, Pos.Z + 0.5);
             TemporalFieldModSystem.Register(Pos, this);
             tickListenerId = RegisterGameTickListener(OnServerTick, Math.Max(20, cfg.TickIntervalMs));
+        }
+
+        /// <summary>
+        /// Metal Idol only: the two temporal gears in its top lurch against each other.
+        /// Requires the block to have the "Animatable" entity behavior and a "twitch" animation in its shape.
+        /// </summary>
+        private void StartGearAnimation()
+        {
+            var animUtil = GetBehavior<BEBehaviorAnimatable>()?.animUtil;
+            if (animUtil == null) return;
+
+            animUtil.InitializeAnimator("temporalfield-" + Block.Code.Path);
+            animUtil.StartAnimation(new AnimationMetaData
+            {
+                Animation = "twitch",
+                Code = "twitch",
+                AnimationSpeed = 1f,
+                EaseInSpeed = 10f,
+                EaseOutSpeed = 10f
+            });
         }
 
         private void OnServerTick(float dt)

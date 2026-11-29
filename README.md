@@ -12,7 +12,7 @@ Temporal idols that push creatures and projectiles away, and a gear-charged Meta
 | Block | What it does |
 |---|---|
 | **Wood Idol** (`temporalfield:woodidol`) | Pushes creatures out of a 6-block radius, deflects projectiles, blocks rift spawns in that radius. Sky-blue light. |
-| **Metal Idol** (`temporalfield:metalidol`) | Same as the Wood Idol, with an 11-block radius. |
+| **Metal Idol** (`temporalfield:metalidol`) | Same as the Wood Idol, with an 11-block radius. A twin-figure meteoric iron idol whose two temporal gears lurch against each other. |
 | **Temporal Field Block** (`temporalfield:metalblock-*`) | Dormant until charged with temporal gears (see below). |
 
 ### Charging the Temporal Field Block
@@ -20,7 +20,7 @@ Hold an iron or better hammer in one hand and temporal gears in the other, then 
 
 | Gears | Stage | Effect |
 |---|---|---|
-| 12 | 1 | 30-block barrier creatures can't cross into (no pushing). Rift spawns blocked in 3×3 chunks. |
+| 12 | 1 | Barrier 30 blocks across (15-block radius) that creatures can't cross into (no pushing). Rift spawns blocked in 3×3 chunks. |
 | 24 | 2 | Rift spawns blocked in 5×5 chunks |
 | 36 | 3 | Rift spawns blocked in 7×7 chunks |
 | 48 | 4 | The block lights up (steady sky blue) |
@@ -41,7 +41,7 @@ Breaking the block drops it (dormant) plus every stored gear.
 
 ## Config (`ModConfig/temporalfield.json`, created on first run)
 - **Idols:** `WoodIdol` / `MetalIdol` radius, vertical reach and spawn blocking, plus `MinPush` / `MaxPush`.
-- **Field Block:** `BlockBarrierRadius` (30), `BlockBarrierVerticalRadius` (16), `GearsPerStage` (12), `BaseChunkRadius` (1), `BlockDeflectsProjectiles`, `ReturnGearsOnBreak`, `HammerCodes`.
+- **Field Block:** `BlockBarrierRadius` (15), `BlockBarrierVerticalRadius` (16), `GearsPerStage` (12), `BaseChunkRadius` (1), `BlockDeflectsProjectiles`, `ReturnGearsOnBreak`, `HammerCodes`.
 - **Who gets pushed:** `Mode` is `All` (every creature except `IgnoreEntityCodes`) or `List` (only `RepelEntityCodes`). There are also `RepelPlayers` and `RepelProjectiles`.
 - **Spawns:** `SpawnBlockEntityCodes` controls which spawns are stopped. It defaults to rift creatures only (drifters, locusts, bowtorn, shivers, bells), so wolves, foxes, bears and other animals still spawn.
 
