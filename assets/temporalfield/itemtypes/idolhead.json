@@ -1,0 +1,42 @@
+{
+  "code": "idolhead",
+  "creativeinventory": {
+    "general": [
+      "*"
+    ]
+  },
+  "shape": {
+    "base": "temporalfield:item/idolhead"
+  },
+  "textures": {
+    "metal": {
+      "base": "temporalfield:block/metal"
+    },
+    "crystal": {
+      "base": "temporalfield:block/crystal"
+    }
+  },
+  "maxstacksize": 16,
+  "materialDensity": 7000,
+  "guiTransform": {
+    "rotation": {
+      "x": -22,
+      "y": 45,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.25,
+      "z": 0.5
+    },
+    "scale": 2.4
+  },
+  "groundTransform": {
+    "origin": {
+      "x": 0.5,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 3
+  }
+}

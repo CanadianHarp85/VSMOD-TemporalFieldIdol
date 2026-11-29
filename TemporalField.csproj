@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Build:  dotnet build -c Release
+    Needs the VINTAGE_STORY environment variable pointing at your game install folder
+    (the one containing VintagestoryAPI.dll). Output zip: bin/Release/temporalfield_1.0.0.zip
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>temporalfield</AssemblyName>
+    <RootNamespace>TemporalField</RootNamespace>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <ModVersion>1.0.0</ModVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(VINTAGE_STORY)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Package dll + modinfo + assets into a drop-in mod zip -->
+  <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <ModStage>$(OutputPath)modstage/</ModStage>
+    </PropertyGroup>
+    <ItemGroup>
+      <ModAssets Include="assets/**/*.*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(ModStage)" />
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(ModStage)" />
+    <Copy SourceFiles="modinfo.json" DestinationFolder="$(ModStage)" />
+    <Copy SourceFiles="@(ModAssets)" DestinationFiles="@(ModAssets->'$(ModStage)assets/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <ZipDirectory SourceDirectory="$(ModStage)" DestinationFile="$(OutputPath)temporalfield_$(ModVersion).zip" Overwrite="true" />
+  </Target>
+
+</Project>

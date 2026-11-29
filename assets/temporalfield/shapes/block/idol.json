@@ -1,0 +1,52 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "handle": "temporalfield:block/handle",
+    "crystal": "temporalfield:block/crystal"
+  },
+  "elements": [
+    {
+      "name": "Handle",
+      "from": [ 7, 0, 7 ],
+      "to": [ 9, 10, 9 ],
+      "faces": {
+        "north": { "texture": "#handle", "uv": [ 7, 6, 9, 16 ] },
+        "east":  { "texture": "#handle", "uv": [ 7, 6, 9, 16 ] },
+        "south": { "texture": "#handle", "uv": [ 7, 6, 9, 16 ] },
+        "west":  { "texture": "#handle", "uv": [ 7, 6, 9, 16 ] },
+        "up":    { "texture": "#handle", "uv": [ 7, 7, 9, 9 ] },
+        "down":  { "texture": "#handle", "uv": [ 7, 7, 9, 9 ] }
+      }
+    },
+    {
+      "name": "Collar",
+      "from": [ 6.5, 9, 6.5 ],
+      "to": [ 9.5, 10, 9.5 ],
+      "faces": {
+        "north": { "texture": "#handle", "uv": [ 0, 0, 3, 1 ] },
+        "east":  { "texture": "#handle", "uv": [ 0, 0, 3, 1 ] },
+        "south": { "texture": "#handle", "uv": [ 0, 0, 3, 1 ] },
+        "west":  { "texture": "#handle", "uv": [ 0, 0, 3, 1 ] },
+        "up":    { "texture": "#handle", "uv": [ 0, 0, 3, 3 ] },
+        "down":  { "texture": "#handle", "uv": [ 0, 0, 3, 3 ] }
+      }
+    },
+    {
+      "name": "Crystal",
+      "from": [ 6.5, 10, 6.5 ],
+      "to": [ 9.5, 14, 9.5 ],
+      "rotationOrigin": [ 8, 12, 8 ],
+      "rotationY": 45,
+      "glow": 255,
+      "faces": {
+        "north": { "texture": "#crystal", "uv": [ 6, 4, 9, 8 ] },
+        "east":  { "texture": "#crystal", "uv": [ 6, 4, 9, 8 ] },
+        "south": { "texture": "#crystal", "uv": [ 6, 4, 9, 8 ] },
+        "west":  { "texture": "#crystal", "uv": [ 6, 4, 9, 8 ] },
+        "up":    { "texture": "#crystal", "uv": [ 6, 6, 9, 9 ] },
+        "down":  { "texture": "#crystal", "uv": [ 6, 6, 9, 9 ] }
+      }
+    }
+  ]
+}

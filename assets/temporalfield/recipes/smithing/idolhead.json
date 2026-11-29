@@ -1,0 +1,33 @@
+[
+  {
+    "code": "idolhead",
+    "ingredient": {
+      "type": "item",
+      "code": "game:ingot-meteoriciron",
+      "name": "metal"
+    },
+    "pattern": [
+      [
+        "_####_",
+        "######",
+        "######",
+        "######",
+        "######",
+        "_####_"
+      ],
+      [
+        "______",
+        "______",
+        "__##__",
+        "__##__",
+        "______",
+        "______"
+      ]
+    ],
+    "name": "idolhead",
+    "output": {
+      "type": "item",
+      "code": "temporalfield:idolhead"
+    }
+  }
+]

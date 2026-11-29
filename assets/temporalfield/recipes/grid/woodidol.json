@@ -1,0 +1,53 @@
+[
+  {
+    "code": "woodidol-ingot",
+    "ingredientPattern": "_F_,GIG,_F_",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "F": {
+        "type": "item",
+        "code": "game:firewood"
+      },
+      "G": {
+        "type": "item",
+        "code": "game:gear-temporal"
+      },
+      "I": {
+        "type": "item",
+        "code": "game:ingot-meteoriciron"
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "temporalfield:woodidol",
+      "quantity": 1
+    }
+  },
+  {
+    "code": "woodidol-rustygears",
+    "ingredientPattern": "_F_,GRG,_F_",
+    "width": 3,
+    "height": 3,
+    "ingredients": {
+      "F": {
+        "type": "item",
+        "code": "game:firewood"
+      },
+      "G": {
+        "type": "item",
+        "code": "game:gear-temporal"
+      },
+      "R": {
+        "type": "item",
+        "code": "game:gear-rusty",
+        "quantity": 8
+      }
+    },
+    "output": {
+      "type": "block",
+      "code": "temporalfield:woodidol",
+      "quantity": 1
+    }
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "code": "metalblock",
+  "class": "TemporalFieldMetalBlock",
+  "entityClass": "TemporalFieldMetalBlock",
+  "variantgroups": [
+    {
+      "code": "state",
+      "states": [
+        "dormant",
+        "lit"
+      ]
+    }
+  ],
+  "creativeinventoryByType": {
+    "*-dormant": {
+      "general": [
+        "*"
+      ],
+      "decorative": [
+        "*"
+      ]
+    }
+  },
+  "drawtype": "cube",
+  "textures": {
+    "all": {
+      "base": "temporalfield:block/metalblock"
+    }
+  },
+  "lightHsvByType": {
+    "*-lit": [
+      36,
+      4,
+      18
+    ]
+  },
+  "blockmaterial": "Metal",
+  "resistance": 6,
+  "materialDensity": 7000,
+  "maxStackSize": 4,
+  "drops": [
+    {
+      "type": "block",
+      "code": "temporalfield:metalblock-dormant"
+    }
+  ]
+}
