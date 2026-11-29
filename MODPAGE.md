@@ -8,22 +8,21 @@ Keep the wilds and the rifts at bay. Inspired by the Interdiction Torch from Min
 A temporal idol on a firewood shaft. Creatures that come within **6 blocks** are pushed back out, harder the closer they get. Arrows, spears and thrown stones flying in are turned away. Rift creatures won't spawn inside its field. Gives off a steady, unflickering sky-blue light and never burns out.
 
 ## Metal Idol
-Crown a Wood Idol with a smithed meteoric iron **Idol Head** and the field grows to **11 blocks**. Two temporal gears sit in its crown, spinning against each other and twitching as they fight, which is what drives the field.
+Smith a **Metal Idol Frame** from meteoric iron, then bring it to life with 2 temporal gears. Its field reaches **11 blocks**. Two temporal gears sit in its crown, spinning against each other and twitching as they fight, which is what drives the field.
 
 ## Temporal Field Block
 Four Metal Idols bound in meteoric iron. It starts **dormant**. To charge it, hold an iron or better hammer in one hand and temporal gears in the other, then right-click it:
 
-- **12 gears:** a **barrier 30 blocks across** (15 in every direction) rises that creatures can't cross. Instead of pushing, it simply turns them back at the edge. Rift spawns stop across a **3×3 chunk** area.
+- **12 gears:** a **barrier 30 blocks across** (15 in every direction) rises that creatures can't cross. Anything caught inside is thrown out, and nothing outside can get back in. Rift spawns stop across a **3×3 chunk** area.
 - **24 gears:** rift spawns stop across **5×5 chunks**.
-- **36 gears:** rift spawns stop across **7×7 chunks**.
-- **48 gears:** the block blazes with steady sky-blue light.
+- **36 gears (full):** rift spawns stop across **7×7 chunks**, and the block blazes with steady sky-blue light.
 
-Break it and you get the block back along with every gear you put in.
+Break it and it keeps every gear inside. Place it again and it picks up right where it left off.
 
 ## Recipes
 - **Wood Idol:** firewood above and below a meteoric iron ingot, temporal gears on either side (or 8 rusty gears in place of the ingot)
-- **Idol Head:** smith 1 meteoric iron ingot on the anvil
-- **Metal Idol:** Idol Head on top, Wood Idol below, temporal gears on either side
+- **Metal Idol Frame:** smith 2 meteoric iron ingots on the anvil
+- **Metal Idol:** Metal Idol Frame + 2 temporal gears, anywhere in the grid
 - **Temporal Field Block:** meteoric iron plates top-left and top-right, four Metal Idols in a diamond, rusty gears in the remaining slots
 
 ## Good to know

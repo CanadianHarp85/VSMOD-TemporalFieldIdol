@@ -20,17 +20,16 @@ Hold an iron or better hammer in one hand and temporal gears in the other, then 
 
 | Gears | Stage | Effect |
 |---|---|---|
-| 12 | 1 | Barrier 30 blocks across (15-block radius) that creatures can't cross into (no pushing). Rift spawns blocked in 3×3 chunks. |
+| 12 | 1 | Barrier 30 blocks across (15-block radius). Creatures inside are thrown out, and creatures outside can't cross in. Rift spawns blocked in 3×3 chunks. |
 | 24 | 2 | Rift spawns blocked in 5×5 chunks |
-| 36 | 3 | Rift spawns blocked in 7×7 chunks |
-| 48 | 4 | The block lights up (steady sky blue) |
+| 36 | 3 (full) | Rift spawns blocked in 7×7 chunks, and the block lights up (steady sky blue) |
 
-Breaking the block drops it (dormant) plus every stored gear.
+Breaking the block keeps its gears inside the item. Place it again and it picks up where it left off.
 
 ## Recipes
 - **Wood Idol** (grid): firewood above and below a meteoric iron ingot, temporal gears to the left and right of it. Or 8 rusty gears in the centre in place of the ingot.
-- **Idol Head** (anvil): smithed from 1 meteoric iron ingot.
-- **Metal Idol** (grid): Idol Head on top, Wood Idol below it, temporal gears to either side of the Wood Idol.
+- **Metal Idol Frame** (anvil): smithed from 2 meteoric iron ingots in the shape of the idol, lying on its back.
+- **Metal Idol** (grid, shapeless): Metal Idol Frame plus 2 temporal gears, anywhere in the grid.
 - **Temporal Field Block** (grid):
   ```
   [Plate] [Idol] [Plate]
@@ -41,13 +40,12 @@ Breaking the block drops it (dormant) plus every stored gear.
 
 ## Config (`ModConfig/temporalfield.json`, created on first run)
 - **Idols:** `WoodIdol` / `MetalIdol` radius, vertical reach and spawn blocking, plus `MinPush` / `MaxPush`.
-- **Field Block:** `BlockBarrierRadius` (15), `BlockBarrierVerticalRadius` (16), `GearsPerStage` (12), `BaseChunkRadius` (1), `BlockDeflectsProjectiles`, `ReturnGearsOnBreak`, `HammerCodes`.
+- **Field Block:** `BlockBarrierRadius` (15), `BlockBarrierVerticalRadius` (16), `GearsPerStage` (12), `BaseChunkRadius` (1), `BarrierThrowStrength`, `BlockDeflectsProjectiles`, `HammerCodes`.
 - **Who gets pushed:** `Mode` is `All` (every creature except `IgnoreEntityCodes`) or `List` (only `RepelEntityCodes`). There are also `RepelPlayers` and `RepelProjectiles`.
 - **Spawns:** `SpawnBlockEntityCodes` controls which spawns are stopped. It defaults to rift creatures only (drifters, locusts, bowtorn, shivers, bells), so wolves, foxes, bears and other animals still spawn.
 
 ## Notes
 - All field logic runs on the server.
-- Creatures already inside the barrier when it activates aren't removed. They just can't come back in once they leave.
 
 ## License
 MIT. See LICENSE.

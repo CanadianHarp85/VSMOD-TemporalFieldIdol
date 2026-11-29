@@ -30,13 +30,13 @@ namespace TemporalField
         /// <summary>Barrier radius in blocks (15 = 30 across). Creatures outside cannot cross in (no push).</summary>
         public double BlockBarrierRadius = 15;
         public double BlockBarrierVerticalRadius = 16;
-        /// <summary>Temporal gears per stage. Stage 1 activates, 2 and 3 widen spawn blocking, 4 lights it.</summary>
+        /// <summary>Temporal gears per stage. Stage 1 activates, 2 widens, 3 (full) widens again and lights it.</summary>
         public int GearsPerStage = 12;
         /// <summary>Spawn-blocking chunk radius at stage 1 (1 = 3x3 chunks). +1 per stage up to stage 3 (7x7).</summary>
         public int BaseChunkRadius = 1;
         public bool BlockDeflectsProjectiles = true;
-        /// <summary>Drop the stored temporal gears when the Metal Block is broken.</summary>
-        public bool ReturnGearsOnBreak = true;
+        /// <summary>Outward speed given to creatures caught inside when the barrier is up.</summary>
+        public double BarrierThrowStrength = 0.45;
         /// <summary>Hammers that count for charging the Metal Block (iron or better).</summary>
         public List<string> HammerCodes;
 

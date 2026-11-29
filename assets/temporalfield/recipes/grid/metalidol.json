@@ -1,21 +1,18 @@
 [
   {
     "code": "metalidol",
-    "ingredientPattern": "_H_,GWG",
+    "shapeless": true,
+    "ingredientPattern": "FGG",
     "width": 3,
-    "height": 2,
+    "height": 1,
     "ingredients": {
-      "H": {
+      "F": {
         "type": "item",
-        "code": "temporalfield:idolhead"
+        "code": "temporalfield:idolframe"
       },
       "G": {
         "type": "item",
         "code": "game:gear-temporal"
-      },
-      "W": {
-        "type": "block",
-        "code": "temporalfield:woodidol"
       }
     },
     "output": {

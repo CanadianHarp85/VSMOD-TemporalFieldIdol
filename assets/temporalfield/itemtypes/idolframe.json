@@ -1,22 +1,19 @@
 {
-  "code": "idolhead",
+  "code": "idolframe",
   "creativeinventory": {
     "general": [
       "*"
     ]
   },
   "shape": {
-    "base": "temporalfield:item/idolhead"
+    "base": "temporalfield:item/idolframe"
   },
   "textures": {
     "metal": {
       "base": "temporalfield:block/metal"
-    },
-    "crystal": {
-      "base": "temporalfield:block/crystal"
     }
   },
-  "maxstacksize": 16,
+  "maxstacksize": 4,
   "materialDensity": 7000,
   "guiTransform": {
     "rotation": {
@@ -26,10 +23,10 @@
     },
     "origin": {
       "x": 0.5,
-      "y": 0.25,
+      "y": 0.5,
       "z": 0.5
     },
-    "scale": 2.4
+    "scale": 1.1
   },
   "groundTransform": {
     "origin": {
@@ -37,6 +34,6 @@
       "y": 0,
       "z": 0.5
     },
-    "scale": 3
+    "scale": 2.5
   }
 }

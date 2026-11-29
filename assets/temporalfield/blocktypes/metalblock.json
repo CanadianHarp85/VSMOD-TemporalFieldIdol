@@ -37,11 +37,5 @@
   "blockmaterial": "Metal",
   "resistance": 6,
   "materialDensity": 7000,
-  "maxStackSize": 4,
-  "drops": [
-    {
-      "type": "block",
-      "code": "temporalfield:metalblock-dormant"
-    }
-  ]
+  "maxStackSize": 4
 }

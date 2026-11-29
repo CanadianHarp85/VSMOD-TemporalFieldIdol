@@ -14,12 +14,12 @@ namespace TemporalField
     /// Metal Block. Dormant until fed temporal gears.
     ///   Stage 1 (12 gears): 30-block barrier creatures cannot cross into; no spawns in 3x3 chunks.
     ///   Stage 2 (24): no spawns in 5x5 chunks.
-    ///   Stage 3 (36): no spawns in 7x7 chunks.
-    ///   Stage 4 (48): block lights up (sky blue).
+    ///   Stage 3 (36, full): no spawns in 7x7 chunks, block lights up (sky blue).
+    /// Creatures inside the barrier are thrown out. Gears stay in the block when it is broken.
     /// </summary>
     public class BlockEntityTemporalMetalBlock : BlockEntity, ISpawnBlocker
     {
-        public const int MaxStages = 4;
+        public const int MaxStages = 3;
         private const int ChunkSize = 32; // GlobalConstants.ChunkSize
 
         private int gears;
@@ -36,8 +36,8 @@ namespace TemporalField
         public int MaxGears => Cfg.GearsPerStage * MaxStages;
         public int Stage => Math.Min(gears / Cfg.GearsPerStage, MaxStages);
         public bool Active => Stage >= 1;
-        /// <summary>1 at stage 1 (3x3), 2 at stage 2 (5x5), 3 at stage 3+ (7x7).</summary>
-        public int ChunkRadius => Active ? Cfg.BaseChunkRadius + Math.Min(Stage, 3) - 1 : -1;
+        /// <summary>1 at stage 1 (3x3), 2 at stage 2 (5x5), 3 at stage 3 (7x7).</summary>
+        public int ChunkRadius => Active ? Cfg.BaseChunkRadius + Stage - 1 : -1;
 
         public override void Initialize(ICoreAPI api)
         {
@@ -151,7 +151,14 @@ namespace TemporalField
                         e.TeleportToDouble(back.X, back.Y, back.Z);
                         seen.Add(id);
                     }
-                    // Creatures that were already inside when the barrier went up are left alone.
+                    else
+                    {
+                        // Caught inside: throw it outward until it's past the wall.
+                        var m = e.ServerPos.Motion;
+                        m.X = nx * Cfg.BarrierThrowStrength;
+                        m.Z = nz * Cfg.BarrierThrowStrength;
+                        if (e.OnGround) m.Y = Math.Max(m.Y, 0.2);
+                    }
                 }
             }
 
@@ -204,22 +211,16 @@ namespace TemporalField
                 dsc.AppendLine(Lang.Get("temporalfield:info-next", Cfg.GearsPerStage * (Stage + 1) - gears));
         }
 
-        public override void OnBlockBroken(IPlayer byPlayer = null)
+        /// <summary>Gears carried on the dropped block item are restored when it is placed again.</summary>
+        public override void OnBlockPlaced(ItemStack byItemStack = null)
         {
-            base.OnBlockBroken(byPlayer);
-            if (Api?.Side != EnumAppSide.Server || !Cfg.ReturnGearsOnBreak || gears <= 0) return;
-
-            Item gear = Api.World.GetItem(new AssetLocation("game:gear-temporal"));
-            if (gear == null) return;
-            int left = gears;
-            int max = Math.Max(1, gear.MaxStackSize);
-            while (left > 0)
+            base.OnBlockPlaced(byItemStack);
+            int stored = byItemStack?.Attributes?.GetInt("gears", 0) ?? 0;
+            if (stored > 0)
             {
-                int n = Math.Min(left, max);
-                Api.World.SpawnItemEntity(new ItemStack(gear, n), new Vec3d(Pos.X + 0.5, Pos.Y + 0.5, Pos.Z + 0.5));
-                left -= n;
+                gears = Math.Min(stored, MaxGears);
+                MarkDirty(true);
             }
-            gears = 0;
         }
 
         public override void OnBlockRemoved() { base.OnBlockRemoved(); Cleanup(); }
