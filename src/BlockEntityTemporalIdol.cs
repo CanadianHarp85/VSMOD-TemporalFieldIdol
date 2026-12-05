@@ -76,7 +76,7 @@ namespace TemporalField
 
                 double t = 1.0 - dist / r;
                 double push = cfg.MinPush + (cfg.MaxPush - cfg.MinPush) * t;
-                var m = e.ServerPos.Motion;
+                var m = e.Pos.Motion;
                 m.X += nx * push;
                 m.Z += nz * push;
 

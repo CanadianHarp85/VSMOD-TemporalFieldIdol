@@ -141,20 +141,20 @@ namespace TemporalField
                     long id = e.EntityId;
                     if (dist > r)
                     {
-                        lastOutside[id] = e.ServerPos.XYZ.Clone();
+                        lastOutside[id] = e.Pos.XYZ.Clone();
                         seen.Add(id);
                     }
                     else if (lastOutside.TryGetValue(id, out Vec3d back))
                     {
                         // Crossed the wall: put it back where it last stood outside.
-                        e.ServerPos.Motion.Set(0, 0, 0);
+                        e.Pos.Motion.Set(0, 0, 0);
                         e.TeleportToDouble(back.X, back.Y, back.Z);
                         seen.Add(id);
                     }
                     else
                     {
                         // Caught inside: throw it outward until it's past the wall.
-                        var m = e.ServerPos.Motion;
+                        var m = e.Pos.Motion;
                         m.X = nx * Cfg.BarrierThrowStrength;
                         m.Z = nz * Cfg.BarrierThrowStrength;
                         if (e.OnGround) m.Y = Math.Max(m.Y, 0.2);

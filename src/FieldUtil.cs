@@ -38,8 +38,8 @@ namespace TemporalField
         /// <summary>Horizontal outward unit vector from center to entity, plus distance.</summary>
         public static void Outward(Entity e, Vec3d center, Random rand, out double nx, out double nz, out double dist)
         {
-            double dx = e.ServerPos.X - center.X;
-            double dz = e.ServerPos.Z - center.Z;
+            double dx = e.Pos.X - center.X;
+            double dz = e.Pos.Z - center.Z;
             dist = Math.Sqrt(dx * dx + dz * dz);
             if (dist < 0.05)
             {
@@ -53,7 +53,7 @@ namespace TemporalField
         /// <summary>Turn an inward-flying projectile back outward.</summary>
         public static void Deflect(Entity e, double nx, double nz)
         {
-            var m = e.ServerPos.Motion;
+            var m = e.Pos.Motion;
             double inward = -(m.X * nx + m.Z * nz);
             if (inward <= 0) return;
             double speed = Math.Sqrt(m.X * m.X + m.Z * m.Z) * TemporalFieldModSystem.Config.ProjectileBounce;
