@@ -52,3 +52,6 @@ MIT. See LICENSE.
 
 ## AI disclosure
 Written with the help of Claude (Anthropic's AI assistant), directed and tested by AlmostDevs.
+
+## Download
+Don't use GitHub's green **Code → Download ZIP** button. That's the source code, and the game can't load it. Get `temporalfield_x.y.z.zip` from the **Releases** page (the "Latest build" release) and drop it into your `Mods` folder unzipped. A new build is made automatically whenever the code or assets change.

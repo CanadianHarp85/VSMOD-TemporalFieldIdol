@@ -1,0 +1,54 @@
+name: Build mod
+
+# Free on public repos (standard GitHub-hosted runner). Only runs when code/assets change,
+# or when started by hand from the Actions tab.
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "src/**"
+      - "assets/**"
+      - "modinfo.json"
+      - "TemporalField.csproj"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+env:
+  VS_VERSION: 1.22.7
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      # The server download contains VintagestoryAPI.dll and Mods/VSEssentials.dll to compile against
+      - name: Download Vintage Story server ${{ env.VS_VERSION }}
+        run: |
+          mkdir -p vs
+          curl -fsSL "https://cdn.vintagestory.at/gamefiles/stable/vs_server_linux-x64_${VS_VERSION}.tar.gz" | tar -xz -C vs
+          test -f vs/VintagestoryAPI.dll
+          test -f vs/Mods/VSEssentials.dll
+
+      - name: Build
+        run: dotnet build TemporalField.csproj -c Release -p:VINTAGE_STORY="$GITHUB_WORKSPACE/vs"
+
+      # Attached to a release (not stored as an Actions artifact)
+      - name: Publish to the "latest-build" release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: Latest build (drop this zip into your Mods folder)
+          prerelease: true
+          files: bin/Release/temporalfield_*.zip
