@@ -34,4 +34,4 @@ Break it and it keeps every gear inside. Place it again and it picks up right wh
 ## AI disclosure
 This mod's code, assets and description were written with the help of Claude (Anthropic's AI assistant), directed and tested by the author.
 
-Source: https://github.com/CanadianHarp85/VSMOD-TemporalFieldIdol · MIT License
+Source: https://github.com/CanadianHarp85/VSMOD-TemporalFieldIdol · Custom license: free to update for newer game versions if you credit Gecko (CanadianHarp85) for the idea and state it was built with Claude and/or ChatGPT

@@ -6,7 +6,7 @@ Temporal idols that push creatures and projectiles away, and a gear-charged Meta
 1. Install the .NET 10 SDK.
 2. Set the `VINTAGE_STORY` environment variable to your game folder (the one containing `VintagestoryAPI.dll`).
 3. Run `dotnet build -c Release`.
-4. Copy `bin/Release/temporalfield_1.0.0.zip` into your `Mods` folder.
+4. Copy `bin/Release/TemporalFieldIdol_m1.0.1_VS1.22.7.zip` into your `Mods` folder.
 
 ## Contents
 | Block | What it does |
@@ -48,10 +48,10 @@ Breaking the block keeps its gears inside the item. Place it again and it picks 
 - All field logic runs on the server.
 
 ## License
-MIT. See LICENSE.
+Custom license (see LICENSE). Anyone may make a new version for newer Vintage Story versions without asking, as long as they credit Gecko (CanadianHarp85) for the idea and publicly state the mod was built in whole or in part by Claude and/or ChatGPT.
 
 ## AI disclosure
-Written with the help of Claude (Anthropic's AI assistant), directed and tested by AlmostDevs.
+Written with the help of Claude (Anthropic's AI assistant), directed and tested by Gecko (CanadianHarp85) / AlmostDevs.
 
 ## Download
-Don't use GitHub's green **Code → Download ZIP** button. That's the source code, and the game can't load it. Get `temporalfield_x.y.z.zip` from the **Releases** page (the "Latest build" release) and drop it into your `Mods` folder unzipped. A new build is made automatically whenever the code or assets change.
+Don't use GitHub's green **Code → Download ZIP** button. That's the source code, and the game can't load it. Get `TemporalFieldIdol_m<modversion>_VS<gameversion>.zip` from the `releases/` folder in this repo (older versions are kept there too) or from the **Releases** page and drop it into your `Mods` folder unzipped. A new build is made automatically whenever the code or assets change.

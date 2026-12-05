@@ -51,4 +51,4 @@ jobs:
           tag_name: latest-build
           name: Latest build (drop this zip into your Mods folder)
           prerelease: true
-          files: bin/Release/temporalfield_*.zip
+          files: bin/Release/TemporalFieldIdol_m*.zip
