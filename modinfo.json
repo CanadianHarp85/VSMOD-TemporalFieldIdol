@@ -4,7 +4,7 @@
   "name": "Temporal Field",
   "version": "1.0.0",
   "description": "Temporal idols that push creatures and projectiles away, and a gear-charged Metal Block that walls out creatures and stops rift spawns across whole chunks.",
-  "authors": [ "CanadianHarp85" ],
+  "authors": [ "AlmostDevs" ],
   "website": "https://github.com/CanadianHarp85/VSMOD-TemporalFieldIdol",
   "side": "Universal",
   "requiredOnClient": true,

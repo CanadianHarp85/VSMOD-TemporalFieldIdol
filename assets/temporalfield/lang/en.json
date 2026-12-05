@@ -16,5 +16,6 @@
   "info-active": "Barrier radius: {0} blocks. Rift spawns blocked: {1}x{2} chunks.",
   "info-next": "{0} more gears to the next stage.",
   "item-idolframe": "Metal Idol Frame",
-  "itemdesc-idolframe": "Smithed meteoric iron. Craft with 2 temporal gears to bring it to life as a Metal Idol."
+  "itemdesc-idolframe": "Smithed meteoric iron. Craft with 2 temporal gears to bring it to life as a Metal Idol.",
+  "game:tabname-almostmods": "AlmostMods"
 }

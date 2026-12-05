@@ -3,6 +3,9 @@
   "creativeinventory": {
     "general": [
       "*"
+    ],
+    "almostmods": [
+      "*"
     ]
   },
   "shape": {

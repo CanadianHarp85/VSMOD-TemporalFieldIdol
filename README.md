@@ -51,4 +51,4 @@ Breaking the block keeps its gears inside the item. Place it again and it picks 
 MIT. See LICENSE.
 
 ## AI disclosure
-Written with the help of Claude (Anthropic's AI assistant), directed and tested by CanadianHarp85.
+Written with the help of Claude (Anthropic's AI assistant), directed and tested by AlmostDevs.
