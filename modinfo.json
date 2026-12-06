@@ -2,7 +2,7 @@
   "type": "code",
   "modid": "temporalfield",
   "name": "Temporal Field",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Temporal idols that push creatures and projectiles away, and a gear-charged Metal Block that walls out creatures and stops rift spawns across whole chunks.",
   "authors": [ "Gecko (CanadianHarp85)", "AlmostDevs" ],
   "contributors": [ "Built with Claude (Anthropic)" ],

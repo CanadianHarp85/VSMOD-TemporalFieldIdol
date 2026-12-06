@@ -44,15 +44,23 @@ namespace TemporalField
             var animUtil = GetBehavior<BEBehaviorAnimatable>()?.animUtil;
             if (animUtil == null) return;
 
-            animUtil.InitializeAnimator("temporalfield-" + Block.Code.Path);
-            animUtil.StartAnimation(new AnimationMetaData
+            try
             {
-                Animation = "twitch",
-                Code = "twitch",
-                AnimationSpeed = 1f,
-                EaseInSpeed = 10f,
-                EaseOutSpeed = 10f
-            });
+                animUtil.InitializeAnimator("temporalfield-" + Block.Code.Path);
+                animUtil.StartAnimation(new AnimationMetaData
+                {
+                    Animation = "twitch",
+                    Code = "twitch",
+                    AnimationSpeed = 1f,
+                    EaseInSpeed = 10f,
+                    EaseOutSpeed = 10f
+                });
+            }
+            catch (Exception e)
+            {
+                // A bad animation should never take the game down; the idol just stays still.
+                Api.Logger.Error("[temporalfield] Could not start the idol gear animation: {0}", e.Message);
+            }
         }
 
         private void OnServerTick(float dt)

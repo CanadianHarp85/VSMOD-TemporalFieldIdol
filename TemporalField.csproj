@@ -3,7 +3,7 @@
   <!--
     Build:  dotnet build -c Release
     Needs the VINTAGE_STORY environment variable pointing at your game install folder
-    (the one containing VintagestoryAPI.dll). Output zip: bin/Release/TemporalFieldIdol_m1.0.1_VS1.22.7.zip
+    (the one containing VintagestoryAPI.dll). Output zip: bin/Release/TemporalFieldIdol_m1.0.2_VS1.22.7.zip
   -->
 
   <PropertyGroup>
@@ -13,7 +13,7 @@
     <RootNamespace>TemporalField</RootNamespace>
     <Nullable>disable</Nullable>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <ModVersion>1.0.1</ModVersion>
+    <ModVersion>1.0.2</ModVersion>
     <GameVersion>1.22.7</GameVersion>
   </PropertyGroup>
 

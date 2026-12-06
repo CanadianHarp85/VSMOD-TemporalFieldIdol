@@ -6,7 +6,7 @@ Temporal idols that push creatures and projectiles away, and a gear-charged Meta
 1. Install the .NET 10 SDK.
 2. Set the `VINTAGE_STORY` environment variable to your game folder (the one containing `VintagestoryAPI.dll`).
 3. Run `dotnet build -c Release`.
-4. Copy `bin/Release/TemporalFieldIdol_m1.0.1_VS1.22.7.zip` into your `Mods` folder.
+4. Copy `bin/Release/TemporalFieldIdol_m1.0.2_VS1.22.7.zip` into your `Mods` folder.
 
 ## Contents
 | Block | What it does |
