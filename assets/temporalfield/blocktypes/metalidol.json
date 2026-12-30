@@ -21,10 +21,7 @@
       "base": "temporalfield:block/metal"
     },
     "gear": {
-      "base": "temporalfield:block/gear"
-    },
-    "crystal": {
-      "base": "temporalfield:block/crystal"
+      "base": "game:item/resource/temporalgear"
     }
   },
   "blockmaterial": "Metal",
