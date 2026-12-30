@@ -82,7 +82,7 @@ namespace TemporalField
 
             if (gears >= MaxGears)
             {
-                sp?.SendMessage(GlobalConstants.GeneralChatGroup, Lang.Get("temporalfield:msg-full"), EnumChatType.Notification);
+                sp?.SendMessage(GlobalConstants.GeneralChatGroup, Lang.Get("temporalfield:msg-full", MaxGears), EnumChatType.Notification);
                 return;
             }
 
@@ -91,7 +91,8 @@ namespace TemporalField
             gearSlot.MarkDirty();
             gears++;
 
-            Api.World.PlaySoundAt(new AssetLocation("game:sounds/effect/anvilhit1"), Pos.X + 0.5, Pos.Y + 0.5, Pos.Z + 0.5, player, true, 16);
+            // Only runs on the server, so no player is excluded: whoever adds the gear hears it too.
+            Api.World.PlaySoundAt(new AssetLocation("game:sounds/effect/anvilhit"), Pos.X + 0.5, Pos.Y + 0.5, Pos.Z + 0.5, null, true, 16);
 
             if (Stage != oldStage)
             {
@@ -199,16 +200,19 @@ namespace TemporalField
         public override void GetBlockInfo(IPlayer forPlayer, StringBuilder dsc)
         {
             base.GetBlockInfo(forPlayer, dsc);
-            dsc.AppendLine(Lang.Get("temporalfield:info-gears", gears, MaxGears));
-            if (!Active)
+            // Runs on the client, which has no config file: read the numbers the server shared.
+            var s = TemporalFieldModSystem.SharedSettings(Api.World);
+            int stage = Math.Min(gears / s.GearsPerStage, MaxStages);
+            dsc.AppendLine(Lang.Get("temporalfield:info-gears", gears, s.GearsPerStage * MaxStages));
+            if (stage < 1)
             {
-                dsc.AppendLine(Lang.Get("temporalfield:info-dormant", Cfg.GearsPerStage - gears));
+                dsc.AppendLine(Lang.Get("temporalfield:info-dormant", s.GearsPerStage - gears));
                 return;
             }
-            int side = ChunkRadius * 2 + 1;
-            dsc.AppendLine(Lang.Get("temporalfield:info-active", (int)Cfg.BlockBarrierRadius, side, side));
-            if (Stage < MaxStages)
-                dsc.AppendLine(Lang.Get("temporalfield:info-next", Cfg.GearsPerStage * (Stage + 1) - gears));
+            int side = (s.BaseChunkRadius + stage - 1) * 2 + 1;
+            dsc.AppendLine(Lang.Get("temporalfield:info-active", s.BarrierRadius, side, side));
+            if (stage < MaxStages)
+                dsc.AppendLine(Lang.Get("temporalfield:info-next", s.GearsPerStage * (stage + 1) - gears));
         }
 
         /// <summary>Gears carried on the dropped block item are restored when it is placed again.</summary>

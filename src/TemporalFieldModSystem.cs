@@ -47,7 +47,25 @@ namespace TemporalField
             Config.ApplyDefaults();
             sapi.StoreModConfig(Config, "temporalfield.json");
 
+            // World config is sent to every client, so tooltips can show this server's numbers.
+            var wc = sapi.World.Config;
+            wc.SetInt("temporalfieldGearsPerStage", Config.GearsPerStage);
+            wc.SetInt("temporalfieldBaseChunkRadius", Config.BaseChunkRadius);
+            wc.SetInt("temporalfieldBarrierRadius", (int)Config.BlockBarrierRadius);
+
             sapi.Event.OnTrySpawnEntity += OnTrySpawnEntity;
+        }
+
+        /// <summary>The settings tooltips need, as shared by the server through the world config.</summary>
+        public static (int GearsPerStage, int BaseChunkRadius, int BarrierRadius) SharedSettings(IWorldAccessor world)
+        {
+            var wc = world?.Config;
+            int perStage = wc?.GetInt("temporalfieldGearsPerStage", Config.GearsPerStage) ?? Config.GearsPerStage;
+            return (
+                Math.Max(1, perStage),
+                wc?.GetInt("temporalfieldBaseChunkRadius", Config.BaseChunkRadius) ?? Config.BaseChunkRadius,
+                wc?.GetInt("temporalfieldBarrierRadius", (int)Config.BlockBarrierRadius) ?? (int)Config.BlockBarrierRadius
+            );
         }
 
         public override void Dispose()

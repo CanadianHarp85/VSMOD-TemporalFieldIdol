@@ -13,6 +13,8 @@ namespace TemporalField
     /// </summary>
     public class BlockEntityTemporalIdol : BlockEntity, ISpawnBlocker
     {
+        private const double PhysicsStepMs = 1000.0 / 60;
+
         private long tickListenerId;
         private Vec3d center;
         private IdolSettings settings;
@@ -67,6 +69,10 @@ namespace TemporalField
         {
             var cfg = TemporalFieldModSystem.Config;
             double r = settings.Radius;
+            // A walking creature gains its walk speed every physics step, and this only runs once per
+            // TickIntervalMs. Cancel all of those steps plus half again, so a charging creature is turned
+            // back instead of wading through the field.
+            double walkCounter = 1.5 * Math.Max(1.0, Math.Max(20, cfg.TickIntervalMs) / PhysicsStepMs);
 
             Entity[] entities = Api.World.GetEntitiesAround(center, (float)r, (float)settings.VerticalRadius, FieldUtil.IsTarget);
             if (entities == null) return;
@@ -84,6 +90,7 @@ namespace TemporalField
 
                 double t = 1.0 - dist / r;
                 double push = cfg.MinPush + (cfg.MaxPush - cfg.MinPush) * t;
+                push += FieldUtil.InwardWalk(e, nx, nz) * walkCounter;
                 var m = e.Pos.Motion;
                 m.X += nx * push;
                 m.Z += nz * push;

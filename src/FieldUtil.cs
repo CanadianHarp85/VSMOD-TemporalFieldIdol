@@ -50,6 +50,16 @@ namespace TemporalField
             nx = dx / dist; nz = dz / dist;
         }
 
+        /// <summary>How fast a creature is trying to walk, swim or fly towards the center (0 if it isn't).</summary>
+        public static double InwardWalk(Entity e, double nx, double nz)
+        {
+            var c = (e as EntityAgent)?.Controls;
+            if (c == null) return 0;
+            double walk = -(c.WalkVector.X * nx + c.WalkVector.Z * nz);
+            double fly = -(c.FlyVector.X * nx + c.FlyVector.Z * nz);
+            return Math.Max(0, Math.Max(walk, fly));
+        }
+
         /// <summary>Turn an inward-flying projectile back outward.</summary>
         public static void Deflect(Entity e, double nx, double nz)
         {

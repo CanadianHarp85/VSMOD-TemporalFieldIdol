@@ -41,7 +41,7 @@ namespace TemporalField
         {
             base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
             int gears = inSlot?.Itemstack?.Attributes?.GetInt("gears", 0) ?? 0;
-            dsc.AppendLine(Lang.Get("temporalfield:info-gears", gears, TemporalFieldModSystem.Config.GearsPerStage * BlockEntityTemporalMetalBlock.MaxStages));
+            dsc.AppendLine(Lang.Get("temporalfield:info-gears", gears, TemporalFieldModSystem.SharedSettings(world).GearsPerStage * BlockEntityTemporalMetalBlock.MaxStages));
         }
 
         public override WorldInteraction[] GetPlacedBlockInteractionHelp(IWorldAccessor world, BlockSelection selection, IPlayer forPlayer)
