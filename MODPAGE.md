@@ -1,6 +1,6 @@
 # Temporal Field
 
-**For Vintage Story 1.22.x** · Universal (install on the server and on every client)
+**For Vintage Story 1.23.0-rc.1** · Universal (install on the server and on every client)
 
 Keep the wilds and the rifts at bay. Inspired by the Interdiction Torch from Minecraft's Equivalent Exchange.
 
